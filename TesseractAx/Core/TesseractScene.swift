@@ -21,6 +21,8 @@ struct TesseractScene {
         /// Position along the fourth axis, −1 (far) … 1 (near). Shown as colour.
         let startW: Double
         let endW: Double
+        /// Index into `Tesseract.edges`; −1 for the edges of a slice.
+        let edge: Int
         var depth: Double { (start.depth + end.depth) / 2 }
     }
 
@@ -41,6 +43,9 @@ struct TesseractScene {
     var sliceLines: [Line] = []
     var slicePolygons: [Polygon] = []
 
+    /// An empty scene.
+    init() {}
+
     /// - Parameters:
     ///   - extents: Size along x, y, z, w (0…1). (1,1,1,0) is a cube, (1,1,0,0) a square.
     ///   - slicePosition: Adds the cross-section at this w coordinate.
@@ -58,9 +63,9 @@ struct TesseractScene {
         // Edges and faces of zero length or area are left out (used by the dimension builder).
         let visible = (0..<4).map { extents[$0] > 1e-6 }
 
-        for edge in Tesseract.edges where visible[edge.axis] {
+        for (index, edge) in Tesseract.edges.enumerated() where visible[edge.axis] {
             lines.append(Line(start: points[edge.a], end: points[edge.b],
-                              startW: vertices[edge.a].w / radius, endW: vertices[edge.b].w / radius))
+                              startW: vertices[edge.a].w / radius, endW: vertices[edge.b].w / radius, edge: index))
         }
         lines.sort { $0.depth < $1.depth }
 
@@ -73,14 +78,16 @@ struct TesseractScene {
 
         if let position = slicePosition {
             let slice = CrossSection(vertices: vertices, position: position)
-            let flat = slice.points.map(projector.project)
-            sliceLines = slice.edges.map {
-                Line(start: flat[$0.0], end: flat[$0.1], startW: position / radius, endW: position / radius)
-            }
-            slicePolygons = slice.faces
-                .map { Self.polygon($0, points: flat, vertices: slice.points) }
-                .sorted { $0.depth < $1.depth }
+            addSlice(slice, project: projector.project)
         }
+    }
+
+    mutating func addSlice(_ slice: CrossSection, project: (Vector4) -> Projector.Point) {
+        let flat = slice.points.map(project)
+        sliceLines = slice.edges.map { Line(start: flat[$0.0], end: flat[$0.1], startW: 0, endW: 0, edge: -1) }
+        slicePolygons = slice.faces
+            .map { Self.polygon($0, points: flat, vertices: slice.points) }
+            .sorted { $0.depth < $1.depth }
     }
 
     private static func polygon(_ indices: [Int], points: [Projector.Point], vertices: [Vector4]) -> Polygon {

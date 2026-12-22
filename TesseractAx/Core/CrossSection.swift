@@ -25,7 +25,7 @@ struct CrossSection {
 
     var isEmpty: Bool { faces.isEmpty }
 
-    private init(points: [Vector4], edges: [(Int, Int)], faces: [[Int]]) {
+    init(points: [Vector4], edges: [(Int, Int)], faces: [[Int]]) {
         self.points = points
         self.edges = edges
         self.faces = faces
@@ -36,13 +36,18 @@ struct CrossSection {
     /// Each tesseract edge that crosses the slicing space yields a corner, each square
     /// yields an edge, and each cubic cell yields a polygon.
     init(vertices: [Vector4], position: Double) {
+        self.init(polytope: .tesseract, vertices: vertices, position: position)
+    }
+
+    /// The same for any convex polytope. `vertices` are its corners after rotation.
+    init(polytope: Polytope, vertices: [Vector4], position: Double) {
         let above = vertices.map { $0.w >= position }
 
         // 1. Corners. Corners that coincide (slice through a vertex) are merged.
         var points: [Vector4] = []
-        var pointOfEdge = [Int?](repeating: nil, count: Tesseract.edges.count)
-        for (index, edge) in Tesseract.edges.enumerated() where above[edge.a] != above[edge.b] {
-            let p = vertices[edge.a], q = vertices[edge.b]
+        var pointOfEdge = [Int?](repeating: nil, count: polytope.edges.count)
+        for (index, edge) in polytope.edges.enumerated() where above[edge.0] != above[edge.1] {
+            let p = vertices[edge.0], q = vertices[edge.1]
             let t = (position - p.w) / (q.w - p.w)
             let point = p + (q - p) * t
             if let known = points.firstIndex(where: { ($0 - point).length < 1e-6 }) {
@@ -53,21 +58,21 @@ struct CrossSection {
             }
         }
 
-        // 2. Edges. A linear function changes sign on a square's outline either never or twice.
-        var segmentOfFace = [(Int, Int)?](repeating: nil, count: Tesseract.faces.count)
+        // 2. Edges. A linear function changes sign on a convex polygon's outline either never or twice.
+        var segmentOfFace = [(Int, Int)?](repeating: nil, count: polytope.faces.count)
         var edges: [(Int, Int)] = []
-        for (index, face) in Tesseract.faces.enumerated() {
-            let ends = face.edges.compactMap { pointOfEdge[$0] }
+        for (index, face) in polytope.faces.enumerated() {
+            let ends = face.compactMap { pointOfEdge[$0] }
             guard ends.count == 2, ends[0] != ends[1] else { continue }
             let segment = (min(ends[0], ends[1]), max(ends[0], ends[1]))
             segmentOfFace[index] = segment
             if !edges.contains(where: { $0 == segment }) { edges.append(segment) }
         }
 
-        // 3. Polygons. Inside one cube the segments form a single closed loop.
+        // 3. Polygons. Inside one cell the segments form a single closed loop.
         var faces: [[Int]] = []
-        for cell in Tesseract.cells {
-            var open = cell.faces.compactMap { segmentOfFace[$0] }
+        for cell in polytope.cells {
+            var open = cell.compactMap { segmentOfFace[$0] }
             guard open.count >= 3 else { continue }
             let first = open.removeLast()
             var loop = [first.0, first.1]
@@ -86,6 +91,47 @@ struct CrossSection {
         } else {
             self.init(points: points, edges: edges, faces: faces)
         }
+    }
+
+    /// Slice of a convex 3D solid by the plane z = height: a single polygon.
+    ///
+    /// Every line between two corners stays inside the solid, so the slice is the
+    /// convex hull of all points where such lines cross the plane.
+    static func flat(points solid: [Vector4], height: Double) -> CrossSection {
+        let above = solid.filter { $0.z >= height }, below = solid.filter { $0.z < height }
+        var crossings: [Vector4] = []
+        for p in above {
+            for q in below {
+                var point = p + (q - p) * ((height - p.z) / (q.z - p.z))
+                point.z = height
+                crossings.append(point)
+            }
+        }
+        let hull = convexHull(crossings)
+        guard hull.count >= 3 else { return .empty }
+        return CrossSection(points: hull, edges: hull.indices.map { ($0, ($0 + 1) % hull.count) },
+                            faces: [Array(hull.indices)])
+    }
+
+    /// Andrew's monotone chain in the xy plane, without points on straight edges.
+    private static func convexHull(_ points: [Vector4]) -> [Vector4] {
+        let sorted = points.sorted { ($0.x, $0.y) < ($1.x, $1.y) }
+        func half(_ points: [Vector4]) -> [Vector4] {
+            var chain: [Vector4] = []
+            for p in points {
+                while let b = chain.last {
+                    if (p - b).length < 1e-9 { chain.removeLast(); continue }
+                    guard chain.count >= 2 else { break }
+                    let a = chain[chain.count - 2]
+                    let turn = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
+                    if turn > 1e-9 { break }
+                    chain.removeLast()
+                }
+                chain.append(p)
+            }
+            return Array(chain.dropLast())
+        }
+        return half(sorted) + half(sorted.reversed())
     }
 
     /// Common name of the solid, derived from its polygons.

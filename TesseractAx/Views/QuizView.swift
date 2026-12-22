@@ -14,7 +14,8 @@ struct QuizView: View {
     private let questions = QuizQuestion.all
 
     var body: some View {
-        NavigationStack {
+        // Shown inside the navigation of the Learn tab.
+        Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     if index < questions.count {

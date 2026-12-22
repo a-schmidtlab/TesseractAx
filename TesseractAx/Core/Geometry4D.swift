@@ -239,3 +239,69 @@ enum CubeCounts {
         return binomial << (n - k)
     }
 }
+
+/// A convex 4D body with flat sides, described by its corners, edges, polygons and cells.
+struct Polytope {
+    let vertices: [Vector4]
+    let edges: [(Int, Int)]
+    /// Polygons as lists of edge indices.
+    let faces: [[Int]]
+    /// Solids as lists of polygon indices.
+    let cells: [[Int]]
+
+    static let tesseract = Polytope(
+        vertices: Tesseract.vertices,
+        edges: Tesseract.edges.map { ($0.a, $0.b) },
+        faces: Tesseract.faces.map(\.edges),
+        cells: Tesseract.cells.map(\.faces))
+
+    /// Regular 5-cell: five corners, each joined to all others.
+    static let fiveCell: Polytope = {
+        let s = 5.0.squareRoot()
+        let top = [Vector4(1, 1, 1, -1 / s), Vector4(1, -1, -1, -1 / s), Vector4(-1, 1, -1, -1 / s),
+                   Vector4(-1, -1, 1, -1 / s), Vector4(0, 0, 0, 4 / s)]
+        return Polytope(vertices: top.map { $0 * (1.9 / top[0].length) }, tetrahedra: subsets(of: 5).filter { $0.count == 4 })
+    }()
+
+    /// Regular 16-cell: ±1 on each axis. Every choice of signs gives one tetrahedron.
+    static let sixteenCell: Polytope = {
+        let vertices = (0..<8).map { i -> Vector4 in
+            var v = Vector4(repeating: 0)
+            v[i / 2] = i % 2 == 0 ? 1.9 : -1.9
+            return v
+        }
+        return Polytope(vertices: vertices, tetrahedra: (0..<16).map { signs in (0..<4).map { 2 * $0 + (signs >> $0 & 1) } })
+    }()
+
+    private static func subsets(of n: Int) -> [[Int]] {
+        (0..<(1 << n)).map { mask in (0..<n).filter { mask >> $0 & 1 == 1 } }
+    }
+
+    init(vertices: [Vector4], edges: [(Int, Int)], faces: [[Int]], cells: [[Int]]) {
+        self.vertices = vertices
+        self.edges = edges
+        self.faces = faces
+        self.cells = cells
+    }
+
+    /// A body whose cells are all tetrahedra, given as sorted corner indices.
+    init(vertices: [Vector4], tetrahedra: [[Int]]) {
+        var edges: [[Int]] = [], triangles: [[Int]] = [], faces: [[Int]] = []
+        func index(_ item: [Int], in list: inout [[Int]]) -> Int {
+            if let known = list.firstIndex(of: item) { return known }
+            list.append(item)
+            return list.count - 1
+        }
+        let cells = tetrahedra.map { t in
+            (0..<4).map { left -> Int in
+                let triangle = t.indices.filter { $0 != left }.map { t[$0] }
+                let number = index(triangle, in: &triangles)
+                if number == faces.count {
+                    faces.append([[0, 1], [0, 2], [1, 2]].map { index([triangle[$0[0]], triangle[$0[1]]], in: &edges) })
+                }
+                return number
+            }
+        }
+        self.init(vertices: vertices, edges: edges.map { ($0[0], $0[1]) }, faces: faces, cells: cells)
+    }
+}

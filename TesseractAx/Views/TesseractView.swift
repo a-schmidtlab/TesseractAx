@@ -12,6 +12,15 @@ struct TesseractView: View {
     let model: TesseractModel
     /// If true, dragging turns the object through the fourth dimension.
     let dragsInFourthDimension: Bool
+    /// Set while a game is played on the corners.
+    let board: Board?
+
+    struct Board {
+        let marks: [CornerMark]
+        let walkedEdges: Set<Int>
+        let hint: Int?
+        let onTap: (Int) -> Void
+    }
 
     @State private var isVisible = false
     @State private var lastTranslation = CGSize.zero
@@ -21,19 +30,21 @@ struct TesseractView: View {
     @GestureState private var isDragActive = false
     @GestureState private var isZoomActive = false
 
-    init(model: TesseractModel, dragsInFourthDimension: Bool = false) {
+    init(model: TesseractModel, dragsInFourthDimension: Bool = false, board: Board? = nil) {
         self.model = model
+        self.board = board
         self.dragsInFourthDimension = dragsInFourthDimension
     }
 
     var body: some View {
         GeometryReader { geometry in
             TimelineView(.animation(paused: !isVisible || !model.isPlaying)) { timeline in
-                TesseractFrame(model: model, date: timeline.date)
+                TesseractFrame(model: model, date: timeline.date, board: board)
             }
             .contentShape(Rectangle())
             .gesture(dragGesture(size: geometry.size))
             .simultaneousGesture(zoomGesture)
+            .simultaneousGesture(tapGesture(size: geometry.size))
         }
         .onAppear { isVisible = true }
         .onDisappear {
@@ -53,6 +64,37 @@ struct TesseractView: View {
         .accessibilityValue(model.isPlaying ? "Rotating" : "Paused")
         .accessibilityHint("Drag with one finger to turn, pinch to zoom")
         .accessibilityAddTraits(.isImage)
+        .accessibilityChildren {
+            if let board {
+                ForEach(board.marks.indices.filter { board.marks[$0] != .removed }, id: \.self) { corner in
+                    Button(Self.spokenName(of: corner, mark: board.marks[corner])) { board.onTap(corner) }
+                }
+            }
+        }
+    }
+
+    private static func spokenName(of corner: Int, mark: CornerMark) -> String {
+        let state: String
+        switch mark {
+        case .off, .removed: state = "off"
+        case .lit: state = "lit"
+        case .visited: state = "visited"
+        case .current: state = "you are here"
+        }
+        return "Corner \(corner + 1), \(state)"
+    }
+
+    private func tapGesture(size: CGSize) -> some Gesture {
+        SpatialTapGesture().onEnded { value in
+            guard let board else { return }
+            let renderer = SceneRenderer(size: size, zoom: model.zoom)
+            let point = renderer.normalised(value.location)
+            // A finger needs about 44 points.
+            if let corner = model.corner(x: point.x, y: point.y, within: 30 / renderer.radius,
+                                         where: { board.marks[$0] != .removed }) {
+                board.onTap(corner)
+            }
+        }
     }
 
     private func dragGesture(size: CGSize) -> some Gesture {
@@ -92,18 +134,24 @@ struct TesseractView: View {
 private struct TesseractFrame: View {
     let model: TesseractModel
     let date: Date
+    let board: TesseractView.Board?
 
     var body: some View {
         let scene = model.scene(at: date)
         let zoom = model.zoom
         Canvas { context, size in
-            SceneRenderer(size: size, zoom: zoom).draw(scene, in: context)
+            let renderer = SceneRenderer(size: size, zoom: zoom)
+            if let board {
+                renderer.draw(scene, board: board, in: context)
+            } else {
+                renderer.draw(scene, in: context)
+            }
         }
     }
 }
 
 /// Draws a scene into a SwiftUI canvas.
-private struct SceneRenderer {
+struct SceneRenderer {
     let center: CGPoint
     let radius: Double
 
@@ -154,6 +202,59 @@ private struct SceneRenderer {
                 style: StrokeStyle(lineWidth: CGFloat(SceneStyle.lineWidth(depth: line.depth) + 0.6), lineCap: .round)
             )
         }
+    }
+
+    /// The tesseract as a game board.
+    func draw(_ scene: TesseractScene, board: TesseractView.Board, in context: GraphicsContext) {
+        for line in scene.lines {
+            let edge = Tesseract.edges[line.edge]
+            let isWalked = board.walkedEdges.contains(line.edge)
+            let isOutside = board.marks[edge.a] == .removed || board.marks[edge.b] == .removed
+            let width = SceneStyle.lineWidth(depth: line.depth)
+            let opacity = isWalked ? 1 : SceneStyle.opacity(depth: line.depth) * (isOutside ? 0.15 : 0.75)
+            let lineColor = isWalked ? Color.yellow : color(w: (line.startW + line.endW) / 2)
+            context.stroke(
+                segment(position(line.start), position(line.end)),
+                with: .color(lineColor.opacity(opacity)),
+                style: StrokeStyle(lineWidth: CGFloat(isWalked ? width + 2 : width), lineCap: .round)
+            )
+        }
+
+        // Far corners first, so that near ones cover them.
+        for index in scene.dots.indices.sorted(by: { scene.dots[$0].point.depth < scene.dots[$1].point.depth }) {
+            let dot = scene.dots[index]
+            let center = position(dot.point)
+            let size = 6.0 + 1.6 * SceneStyle.lineWidth(depth: dot.point.depth)
+            switch board.marks[index] {
+            case .removed:
+                continue
+            case .off:
+                context.fill(circle(center, size), with: .color(.black))
+                context.stroke(circle(center, size), with: .color(color(w: dot.w)), lineWidth: 2.5)
+            case .lit:
+                context.fill(circle(center, size * 1.9), with: .color(.yellow.opacity(0.22)))
+                context.fill(circle(center, size), with: .color(.yellow))
+            case .visited:
+                context.fill(circle(center, size * 0.8), with: .color(.yellow))
+            case .current:
+                context.fill(circle(center, size * 1.1), with: .color(.yellow))
+                context.stroke(circle(center, size * 1.7), with: .color(.white), lineWidth: 2.5)
+            }
+            if board.hint == index {
+                context.stroke(circle(center, size * 2.2), with: .color(.green),
+                               style: StrokeStyle(lineWidth: 4, dash: [6, 4]))
+            }
+        }
+    }
+
+    private func circle(_ center: CGPoint, _ radius: Double) -> Path {
+        let r = CGFloat(radius)
+        return Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: 2 * r, height: 2 * r))
+    }
+
+    /// The inverse of `position(_:)`.
+    func normalised(_ point: CGPoint) -> (x: Double, y: Double) {
+        (Double(point.x - center.x) / radius, Double(center.y - point.y) / radius)
     }
 
     /// Normalised coordinates have y pointing up, the screen has y pointing down.

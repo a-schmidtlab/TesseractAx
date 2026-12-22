@@ -117,25 +117,7 @@ struct SlicesView: View {
         .onChange(of: approach) { _, newValue in
             model.reset(to: TesseractModel.tilted(newValue.rotation))
         }
-        .task(id: isSweeping) {
-            await sweep()
-        }
-    }
-
-    /// Moves the slice once from the near to the far end, at a constant speed.
-    private func sweep() async {
-        guard isSweeping else { return }
-        if position <= Self.range.lowerBound + 0.05 { position = Self.range.upperBound }
-        let start = position
-        let clock = ContinuousClock()
-        let begin = clock.now
-        while !Task.isCancelled && position > Self.range.lowerBound {
-            try? await Task.sleep(for: .milliseconds(16))
-            if Task.isCancelled { return }
-            let seconds = begin.duration(to: clock.now) / .seconds(1)
-            position = max(start - 0.5 * seconds, Self.range.lowerBound)
-        }
-        isSweeping = false
+        .sweep($position, isActive: $isSweeping, from: Self.range.upperBound, to: Self.range.lowerBound)
     }
 }
 

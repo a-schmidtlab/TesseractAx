@@ -14,12 +14,16 @@ struct LearnView: View {
                 Section("The app") {
                     NavigationLink("How to use this app") { GuideArticle() }
                 }
+                Section("Test yourself") {
+                    NavigationLink("Quiz") { QuizView() }
+                }
                 Section("The fourth dimension") {
                     NavigationLink("Welcome to the 4th dimension") { WelcomeArticle() }
                     NavigationLink("What a tesseract is made of") { StructureArticle() }
                     NavigationLink("Rotating in four dimensions") { RotationArticle() }
                     NavigationLink("From 4D to your screen") { ProjectionArticle() }
                     NavigationLink("Slicing a tesseract") { SliceArticle() }
+                    NavigationLink("Flatland") { FlatlandArticle() }
                     NavigationLink("Historical journey") { HistoryArticle() }
                 }
                 Section("About") {
@@ -90,6 +94,14 @@ private struct Formula: View {
 private struct GuideArticle: View {
     var body: some View {
         Article(title: "How to use this app") {
+            Headline("Play")
+            Text("""
+            • **Visitors**: something from a higher dimension passes through your world. Move the slider, study the slices and find out who it is. The first twelve levels take place in Flatland, the others in our own space.
+            • **Lights**: a tap switches a corner and its four neighbours. Light up all 16.
+            • **Path**: walk along the edges and visit every bright corner exactly once. Tap the previous corner to step back.
+            • There is a new **daily puzzle** every day. Three stars mean: perfect and without help.
+            """)
+
             Headline("Explore")
             Text("""
             • **Drag** to turn the tesseract. With **Drag in 3D** you turn it like any object in your hand. With **Drag in 4D** you turn it through the fourth dimension.
@@ -102,9 +114,6 @@ private struct GuideArticle: View {
 
             Headline("Slices")
             Text("Move the slider to push the tesseract through our space. The orange solid is the part we would see. Choose which side goes first.")
-
-            Headline("Quiz")
-            Text("Ten questions. All answers can be discovered in the other tabs.")
 
             Headline("Learning strategy")
             Text("""
@@ -263,6 +272,31 @@ private struct SliceArticle: View {
     }
 }
 
+private struct FlatlandArticle: View {
+    var body: some View {
+        Article(title: "Flatland") {
+            Text("""
+            In 1884 the English schoolmaster Edwin A. Abbott published a small book called “Flatland: A Romance of Many Dimensions”. Its narrator is a Square who lives in a world as flat as a sheet of paper.
+
+            One evening a stranger appears in his closed house: a circle that comes out of nowhere, grows, shrinks and disappears. It is a Sphere, passing through the plane of Flatland. The Square only understands when the Sphere lifts him out of his world and he sees it from above.
+
+            Then the Square asks the obvious question: if there is a third dimension, why not a fourth? The Sphere does not want to hear about it.
+            """)
+
+            Headline("You are the Square")
+            Text("The game “Visitors” puts you in his place. First you live in Flatland and meet solids such as the Sphere. Then you are back in our space, and the visitors come from the fourth dimension. What you see of them is exactly what the Square would call impossible.")
+
+            Headline("What to look for")
+            Text("""
+            • Does the slice appear as a point, an edge or all at once?
+            • Does it grow steadily, or fast at first and then slowly?
+            • Is the second half a mirror image of the first?
+            • What is the largest number of sides or faces?
+            """)
+        }
+    }
+}
+
 private struct HistoryArticle: View {
     var body: some View {
         Article(title: "History") {
@@ -305,7 +339,7 @@ private struct PrivacyArticle: View {
             Text("""
             TesseractAx does not collect, transmit or share any personal data. It contains no advertising, no tracking and no third-party code, and it works without an internet connection.
 
-            The only thing the app stores is your best quiz score. It stays on your device and is removed when you delete the app.
+            The app stores your game progress and your best quiz score. Both stay on your device and are removed when you delete the app.
 
             If you have chosen to share diagnostics with app developers in the iOS settings, Apple may provide anonymous crash reports. Apple's privacy policy applies to these.
             """)

@@ -11,7 +11,7 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
-        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 20), "The tesseract must rotate on launch")
+        XCTAssertTrue(app.buttons["visitors-1"].waitForExistence(timeout: 20))
         return app
     }
 
@@ -32,8 +32,59 @@ final class LaunchTests: XCTestCase {
         add(attachment)
     }
 
+    func testTesseractRotatesOnLaunch() {
+        XCTAssertTrue(isMoving(canvas(launch())))
+    }
+
+    func testPlayVisitors() {
+        let app = launch()
+        keep("1-Play")
+        app.buttons["visitors-1"].tap()
+        let start = app.buttons["Let it pass through"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        Thread.sleep(forTimeInterval: 2)
+        keep("2-Visitors")
+        app.buttons["choice-sphere"].tap()
+        XCTAssertTrue(app.buttons["Next level"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        keep("3-Visitors-solved")
+        app.buttons["Next level"].tap()
+        XCTAssertTrue(app.navigationBars["Visitors 2"].waitForExistence(timeout: 5))
+    }
+
+    func testPlayBoardGames() {
+        let app = launch()
+        for (game, name) in [("lights", "4-Lights"), ("path", "5-Path")] {
+            let level = app.buttons["\(game)-3"]
+            for _ in 0..<8 where !level.isHittable { app.swipeUp() }
+            level.tap()
+            let hint = app.buttons["Hint"]
+            XCTAssertTrue(hint.waitForExistence(timeout: 5))
+            hint.tap()
+
+            // Tap around until a corner is hit and the move is counted.
+            let moved = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Moves: 1 '")).firstMatch
+            let board = canvas(app)
+            search: for y in stride(from: 0.2, through: 0.8, by: 0.1) {
+                for x in stride(from: 0.2, through: 0.8, by: 0.12) {
+                    board.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+                    if moved.exists { break search }
+                }
+            }
+            XCTAssertTrue(moved.exists, "tapping a corner must count as a move")
+            app.buttons["Undo"].tap()
+            app.buttons["Hint"].tap()
+            keep(name)
+            app.navigationBars.buttons.firstMatch.tap()
+            XCTAssertTrue(app.navigationBars["Play"].waitForExistence(timeout: 5))
+        }
+    }
+
     func testTesseractKeepsRotatingAfterGestures() {
         let app = launch()
+        app.buttons["Explore"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
         let tesseract = canvas(app)
         XCTAssertTrue(isMoving(tesseract), "rotates after launch")
         tesseract.swipeLeft()
@@ -47,11 +98,13 @@ final class LaunchTests: XCTestCase {
 
     func testAllScreens() {
         let app = launch()
-        keep("1-Explore")
+        app.buttons["Explore"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 5))
+        keep("6-Explore")
 
         app.buttons["Settings"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
-        keep("2-Settings")
+        keep("7-Settings")
         app.buttons["Done"].tap()
 
         app.buttons["Build"].firstMatch.tap()
@@ -60,20 +113,22 @@ final class LaunchTests: XCTestCase {
         for _ in 0..<4 { add.tap() }
         XCTAssertTrue(app.buttons["Start again"].waitForExistence(timeout: 5))
         Thread.sleep(forTimeInterval: 4.5)
-        keep("3-Build")
+        keep("8-Build")
 
         app.buttons["Slices"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Let it pass through"].waitForExistence(timeout: 5))
-        keep("4-Slices")
-
-        app.buttons["Quiz"].firstMatch.tap()
-        app.buttons["16"].tap()
-        XCTAssertTrue(app.staticTexts["Correct!"].waitForExistence(timeout: 5))
-        keep("5-Quiz")
+        keep("9-Slices")
 
         app.buttons["Learn"].firstMatch.tap()
+        app.staticTexts["Quiz"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["16"].waitForExistence(timeout: 5))
+        app.buttons["16"].tap()
+        XCTAssertTrue(app.staticTexts["Correct!"].waitForExistence(timeout: 5))
+        keep("a-Quiz")
+        app.navigationBars.buttons.firstMatch.tap()
+
         app.staticTexts["What a tesseract is made of"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Inner and outer cube"].waitForExistence(timeout: 5))
-        keep("6-Learn")
+        keep("b-Learn")
     }
 }

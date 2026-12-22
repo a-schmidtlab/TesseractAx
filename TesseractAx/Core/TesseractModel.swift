@@ -57,6 +57,7 @@ final class TesseractModel {
     @ObservationIgnored private var initialRotation: Rotation4
     @ObservationIgnored private var lastFrame: Date?
     @ObservationIgnored private var isDragging = false
+    @ObservationIgnored private var dots: [TesseractScene.Dot] = []
 
     static let zoomRange = 0.5...3.0
 
@@ -91,11 +92,24 @@ final class TesseractModel {
         let missing = Double(dimension) - shownDimension
         shownDimension += min(max(missing, -elapsed), elapsed)
 
-        return TesseractScene(rotation: rotation,
-                              projector: Projector(mode: projection),
-                              style: style,
-                              extents: Self.extents(dimension: shownDimension),
-                              slicePosition: slicePosition)
+        let scene = TesseractScene(rotation: rotation,
+                                   projector: Projector(mode: projection),
+                                   style: style,
+                                   extents: Self.extents(dimension: shownDimension),
+                                   slicePosition: slicePosition)
+        dots = scene.dots
+        return scene
+    }
+
+    /// The corner drawn closest to a point (normalised coordinates, y up), or nil if none is
+    /// within `distance`. If two corners almost coincide, the one in front wins.
+    func corner(x: Double, y: Double, within distance: Double, where isCandidate: (Int) -> Bool = { _ in true }) -> Int? {
+        let hits = dots.indices.filter(isCandidate)
+            .map { (index: $0, distance: hypot(dots[$0].point.x - x, dots[$0].point.y - y)) }
+            .filter { $0.distance <= distance }
+        guard let closest = hits.map(\.distance).min() else { return nil }
+        return hits.filter { $0.distance <= closest + 0.02 }
+            .max { dots[$0.index].point.depth < dots[$1.index].point.depth }?.index
     }
 
     /// Size along each axis while growing from a point (0) to a tesseract (4).

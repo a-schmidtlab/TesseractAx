@@ -6,17 +6,17 @@ An interactive iPhone app about the tesseract, the four-dimensional cube. SwiftU
 
 | Tab | What it does |
 | --- | --- |
+| **Play** | 72 levels and a daily puzzle: *Visitors* (inspired by "Flatland"), *Lights* and *Path* |
 | **Explore** | Rotating tesseract. Drag in 3D or 4D, pinch to zoom, set the speed of all six rotation planes, wireframe/solid, perspective/parallel |
 | **Build** | Point → line → square → cube → tesseract |
 | **Slices** | Exact 3D cross-sections while the tesseract passes through our space |
-| **Quiz** | Ten questions with explanations |
-| **Learn** | Articles, user guide, privacy policy |
+| **Learn** | Quiz, articles, user guide, privacy policy |
 
 ## Structure
 
 ```
 TesseractAx/
-├── Core/     Geometry, cross-sections, scene, model, quiz. No SwiftUI, unit tested
+├── Core/     Geometry, cross-sections, scene, model, games, quiz. No SwiftUI, unit tested
 ├── Views/    SwiftUI screens
 └── PrivacyInfo.xcprivacy
 TesseractAxTests/     Unit tests for Core
@@ -33,6 +33,8 @@ Everything inside `TesseractAx/` is added to the app automatically by Xcode, so 
 - **Rotation:** an orthogonal 4×4 matrix, advanced in small steps in the six planes XY, XZ, YZ, XW, YW and ZW. The steps are applied symmetrically (forwards and backwards with half the angle), so the motion does not depend on the frame rate.
 - **Projection 4D → 3D → 2D:** two central projections, `(x, y, z) · d / (d − w)` with d = 3 and then the same with z and distance 8. The parallel mode drops w and z.
 - **Cross-section w = const:** each crossed edge gives a corner, each square an edge and each cube a face of the resulting polyhedron. The tests check Euler's formula and that the volumes of all slices add up to 2⁴ = 16.
+
+- **Lights:** the 16×16 matrix N of the rule satisfies N·N = 1 over {0, 1}, so every position has exactly one shortest solution.
 
 ## Building
 
