@@ -1,0 +1,206 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project TesseractAx.xcodeproj -scheme TesseractAx -destination id=7A64262F-B46B-4299-BE26-D3F62FF0FB46 "-only-testing:TesseractAxTests" -derivedDataPath /Users/runner/work/_temp/dd -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/_temp/unit.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/unit.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7A64262F-B46B-4299-BE26-D3F62FF0FB46, OS:26.5, name:ci-unit }
+{ platform:iOS Simulator, arch:x86_64, id:7A64262F-B46B-4299-BE26-D3F62FF0FB46, OS:26.5, name:ci-unit }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'TesseractAxUITests' in project 'TesseractAx'
+        ➜ Explicit dependency on target 'TesseractAx' in project 'TesseractAx'
+    Target 'TesseractAxTests' in project 'TesseractAx'
+        ➜ Explicit dependency on target 'TesseractAx' in project 'TesseractAx'
+    Target 'TesseractAx' in project 'TesseractAx' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview Content/Preview Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: a26cb58ed8db2d3207ee4a6a7c1cf3f8
+Build description path: /Users/runner/work/_temp/dd/Build/Intermediates.noindex/XCBuildData/a26cb58ed8db2d3207ee4a6a7c1cf3f8.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/_temp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/TesseractAx/TesseractAx/TesseractAx.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/_temp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CompileAssetCatalogVariant thinned /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview\ Content/Preview\ Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview\ Content/Preview\ Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets --compile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,3 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --minimum-deployment-target 17.2 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview\ Content/Preview\ Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-linkAssetCatalog --thinned /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app --plist-output /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/AppIcon76x76@2x~ipad.png (in target 'TesseractAx' from project 'TesseractAx')
+note: Emplaced /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/AppIcon60x60@2x.png (in target 'TesseractAx' from project 'TesseractAx')
+note: Emplaced /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Assets.car (in target 'TesseractAx' from project 'TesseractAx')
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Info.plist /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Info.plist (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-infoPlistUtility /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/TesseractAx.debug.dylib --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Q8NJxV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Info.plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxTests.build/empty-TesseractAxTests.plist (in target 'TesseractAxTests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-infoPlistUtility /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxTests.build/empty-TesseractAxTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest (in target 'TesseractAxTests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/TesseractAxTests --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Q8NJxV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+Validate /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-validationUtility /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Info.plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/empty-TesseractAxUITests.plist (in target 'TesseractAxUITests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-infoPlistUtility /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/empty-TesseractAxUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest (in target 'TesseractAxUITests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/TesseractAxUITests --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Q8NJxV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-22 17:58:25.427718+0000 TesseractAx[14525:50617] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-22 17:58:25.983628+0000 TesseractAx[14525:50617] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-22 17:58:26.010913+0000 TesseractAx[14525:50617] [error] building pipeline primitive_gradient-gma6ca8feba4 took 0.584128 seconds
+Test Suite 'All tests' started at 2026-12-22 17:58:30.988.
+Test Suite 'TesseractAxTests.xctest' started at 2026-12-22 17:58:30.992.
+Test Suite 'Geometry4DTests' started at 2026-12-22 17:58:30.993.
+Test Case '-[TesseractAxTests.Geometry4DTests testAligningWithW]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testAligningWithW]' passed (0.008 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testAllEdgesHaveTheSameLengthAndFourMeetInEveryCorner]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testAllEdgesHaveTheSameLengthAndFourMeetInEveryCorner]' passed (0.007 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testCloserInWAppearsLarger]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testCloserInWAppearsLarger]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testCounts]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testCounts]' passed (0.041 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testDimensionBuilderDropsCollapsedEdges]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testDimensionBuilderDropsCollapsedEdges]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testKnownSlices]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testKnownSlices]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testMotionDoesNotDependOnFrameRate]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testMotionDoesNotDependOnFrameRate]' passed (0.039 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testParallelProjectionKeepsParallelEdgesParallel]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testParallelProjectionKeepsParallelEdgesParallel]' passed (0.004 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testProjectionStaysInsideUnitCircle]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testProjectionStaysInsideUnitCircle]' passed (1.120 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testQuarterTurnMapsFirstAxisToSecond]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testQuarterTurnMapsFirstAxisToSecond]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testRandomSlicesAreClosedConvexPolyhedra]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testRandomSlicesAreClosedConvexPolyhedra]' passed (0.763 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testRotationStaysOrthogonalAfterAnHourOfFrames]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testRotationStaysOrthogonalAfterAnHourOfFrames]' passed (5.090 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testScenePerformance]' started.
+/Users/runner/work/TesseractAx/TesseractAx/TesseractAxTests/Geometry4DTests.swift:214: Test Case '-[TesseractAxTests.Geometry4DTests testScenePerformance]' measured [Time, seconds] average: 0.366, relative standard deviation: 6.405%, values: [0.346406, 0.420013, 0.355789, 0.353525, 0.341730, 0.351372, 0.380909, 0.379716, 0.346490, 0.384474], performanceMetricID:com.apple.XCTPerformanceMetric_WallClockTime, baselineName: "", baselineAverage: , polarity: prefers smaller, maxPercentRegression: 10.000%, maxPercentRelativeStandardDeviation: 10.000%, maxRegression: 0.100, maxStandardDeviation: 0.100
+Test Case '-[TesseractAxTests.Geometry4DTests testScenePerformance]' passed (4.413 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testSliceVolumesAddUpToHypervolume]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testSliceVolumesAddUpToHypervolume]' passed (4.799 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testSliderReachesTheOctahedron]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testSliderReachesTheOctahedron]' passed (0.002 seconds).
+Test Suite 'Geometry4DTests' passed at 2026-12-22 17:58:50.950.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 16.293 (19.958) seconds
+Test Suite 'ModelTests' started at 2026-12-22 17:58:50.951.
+Test Case '-[TesseractAxTests.ModelTests testDimensionGrowsSmoothly]' started.
+Test Case '-[TesseractAxTests.ModelTests testDimensionGrowsSmoothly]' passed (0.010 seconds).
+Test Case '-[TesseractAxTests.ModelTests testNearestPointFollowsTheFinger]' started.
+Test Case '-[TesseractAxTests.ModelTests testNearestPointFollowsTheFinger]' passed (0.003 seconds).
+Test Case '-[TesseractAxTests.ModelTests testPauseStopsRotationAndResumeDoesNotJump]' started.
+Test Case '-[TesseractAxTests.ModelTests testPauseStopsRotationAndResumeDoesNotJump]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.ModelTests testQuizIsConsistent]' started.
+Test Case '-[TesseractAxTests.ModelTests testQuizIsConsistent]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.ModelTests testRotatingIn3DDoesNotChangeTheSlice]' started.
+Test Case '-[TesseractAxTests.ModelTests testRotatingIn3DDoesNotChangeTheSlice]' passed (0.012 seconds).
+Test Case '-[TesseractAxTests.ModelTests testTesseractRotatesAfterLaunch]' started.
+Test Case '-[TesseractAxTests.ModelTests testTesseractRotatesAfterLaunch]' passed (0.006 seconds).
+Test Suite 'ModelTests' passed at 2026-12-22 17:58:50.994.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.034 (0.043) seconds
+Test Suite 'PuzzleTests' started at 2026-12-22 17:58:51.054.
+Test Case '-[TesseractAxTests.PuzzleTests testCornerUnderTheFinger]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testCornerUnderTheFinger]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testDayNumberAdvancesByOne]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testDayNumberAdvancesByOne]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testDeadEndIsRecognised]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testDeadEndIsRecognised]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testEveryLevelIsSolvableInTheStatedNumberOfMoves]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testEveryLevelIsSolvableInTheStatedNumberOfMoves]' passed (0.182 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testLightsRuleIsItsOwnInverse]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testLightsRuleIsItsOwnInverse]' passed (11.631 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testPathOnlyAllowsEdgesAndNewCorners]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testPathOnlyAllowsEdgesAndNewCorners]' passed (0.003 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testProgressIsSavedAndUnlocksLevels]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testProgressIsSavedAndUnlocksLevels]' passed (0.030 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testStars]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testStars]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testTapSwitchesFiveCorners]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testTapSwitchesFiveCorners]' passed (0.001 seconds).
+Test Suite 'PuzzleTests' passed at 2026-12-22 17:59:03.510.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 11.850 (12.456) seconds
+Test Suite 'VisitorTests' started at 2026-12-22 17:59:03.511.
+Test Case '-[TesseractAxTests.VisitorTests testFaceLimitsOfTheExplanations]' started.
+Test Case '-[TesseractAxTests.VisitorTests testFaceLimitsOfTheExplanations]' passed (9.072 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testFlatSliceAreaMatchesVolume]' started.
+Test Case '-[TesseractAxTests.VisitorTests testFlatSliceAreaMatchesVolume]' passed (0.447 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testGuessing]' started.
+Test Case '-[TesseractAxTests.VisitorTests testGuessing]' passed (0.015 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testLevelsAreFair]' started.
+Test Case '-[TesseractAxTests.VisitorTests testLevelsAreFair]' passed (0.035 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testPolytopeCounts]' started.
+Test Case '-[TesseractAxTests.VisitorTests testPolytopeCounts]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testSceneHidesTheVisitorUntilSolved]' started.
+Test Case '-[TesseractAxTests.VisitorTests testSceneHidesTheVisitorUntilSolved]' passed (0.068 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testVisitorAppearsAndVanishes]' started.
+Test Case '-[TesseractAxTests.VisitorTests testVisitorAppearsAndVanishes]' passed (2.905 seconds).
+Test Suite 'VisitorTests' passed at 2026-12-22 17:59:21.307.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 12.544 (17.796) seconds
+Test Suite 'TesseractAxTests.xctest' passed at 2026-12-22 17:59:21.309.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 40.721 (50.317) seconds
+Test Suite 'All tests' passed at 2026-12-22 17:59:21.310.
+	 Executed 37 tests, with 0 failures (0 unexpected) in 40.721 (50.322) seconds
+2026-12-22 17:59:27.527 xcodebuild[12318:42659] [MT] IDETestOperationsObserverDebug: 239.224 elapsed -- Testing started completed.
+2026-12-22 17:59:27.529 xcodebuild[12318:42659] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 17:59:27.529 xcodebuild[12318:42659] [MT] IDETestOperationsObserverDebug: 239.224 sec, +239.224 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/unit.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

@@ -1,0 +1,82 @@
+	 Executed 15 tests, with 0 failures (0 unexpected) in 16.293 (19.958) seconds
+	 Executed 37 tests, with 0 failures (0 unexpected) in 40.721 (50.317) seconds
+	 Executed 37 tests, with 0 failures (0 unexpected) in 40.721 (50.322) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.034 (0.043) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 12.544 (17.796) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 11.850 (12.456) seconds
+** TEST SUCCEEDED **
+/Users/runner/work/TesseractAx/TesseractAx/TesseractAxTests/Geometry4DTests.swift:214: Test Case '-[TesseractAxTests.Geometry4DTests testScenePerformance]' measured [Time, seconds] average: 0.366, relative standard deviation: 6.405%, values: [0.346406, 0.420013, 0.355789, 0.353525, 0.341730, 0.351372, 0.380909, 0.379716, 0.346490, 0.384474], performanceMetricID:com.apple.XCTPerformanceMetric_WallClockTime, baselineName: "", baselineAverage: , polarity: prefers smaller, maxPercentRegression: 10.000%, maxPercentRelativeStandardDeviation: 10.000%, maxRegression: 0.100, maxStandardDeviation: 0.100
+Test Case '-[TesseractAxTests.Geometry4DTests testAligningWithW]' passed (0.008 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testAligningWithW]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testAllEdgesHaveTheSameLengthAndFourMeetInEveryCorner]' passed (0.007 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testAllEdgesHaveTheSameLengthAndFourMeetInEveryCorner]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testCloserInWAppearsLarger]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testCloserInWAppearsLarger]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testCounts]' passed (0.041 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testCounts]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testDimensionBuilderDropsCollapsedEdges]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testDimensionBuilderDropsCollapsedEdges]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testKnownSlices]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testKnownSlices]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testMotionDoesNotDependOnFrameRate]' passed (0.039 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testMotionDoesNotDependOnFrameRate]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testParallelProjectionKeepsParallelEdgesParallel]' passed (0.004 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testParallelProjectionKeepsParallelEdgesParallel]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testProjectionStaysInsideUnitCircle]' passed (1.120 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testProjectionStaysInsideUnitCircle]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testQuarterTurnMapsFirstAxisToSecond]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testQuarterTurnMapsFirstAxisToSecond]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testRandomSlicesAreClosedConvexPolyhedra]' passed (0.763 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testRandomSlicesAreClosedConvexPolyhedra]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testRotationStaysOrthogonalAfterAnHourOfFrames]' passed (5.090 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testRotationStaysOrthogonalAfterAnHourOfFrames]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testScenePerformance]' passed (4.413 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testScenePerformance]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testSliceVolumesAddUpToHypervolume]' passed (4.799 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testSliceVolumesAddUpToHypervolume]' started.
+Test Case '-[TesseractAxTests.Geometry4DTests testSliderReachesTheOctahedron]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.Geometry4DTests testSliderReachesTheOctahedron]' started.
+Test Case '-[TesseractAxTests.ModelTests testDimensionGrowsSmoothly]' passed (0.010 seconds).
+Test Case '-[TesseractAxTests.ModelTests testDimensionGrowsSmoothly]' started.
+Test Case '-[TesseractAxTests.ModelTests testNearestPointFollowsTheFinger]' passed (0.003 seconds).
+Test Case '-[TesseractAxTests.ModelTests testNearestPointFollowsTheFinger]' started.
+Test Case '-[TesseractAxTests.ModelTests testPauseStopsRotationAndResumeDoesNotJump]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.ModelTests testPauseStopsRotationAndResumeDoesNotJump]' started.
+Test Case '-[TesseractAxTests.ModelTests testQuizIsConsistent]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.ModelTests testQuizIsConsistent]' started.
+Test Case '-[TesseractAxTests.ModelTests testRotatingIn3DDoesNotChangeTheSlice]' passed (0.012 seconds).
+Test Case '-[TesseractAxTests.ModelTests testRotatingIn3DDoesNotChangeTheSlice]' started.
+Test Case '-[TesseractAxTests.ModelTests testTesseractRotatesAfterLaunch]' passed (0.006 seconds).
+Test Case '-[TesseractAxTests.ModelTests testTesseractRotatesAfterLaunch]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testCornerUnderTheFinger]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testCornerUnderTheFinger]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testDayNumberAdvancesByOne]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testDayNumberAdvancesByOne]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testDeadEndIsRecognised]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testDeadEndIsRecognised]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testEveryLevelIsSolvableInTheStatedNumberOfMoves]' passed (0.182 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testEveryLevelIsSolvableInTheStatedNumberOfMoves]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testLightsRuleIsItsOwnInverse]' passed (11.631 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testLightsRuleIsItsOwnInverse]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testPathOnlyAllowsEdgesAndNewCorners]' passed (0.003 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testPathOnlyAllowsEdgesAndNewCorners]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testProgressIsSavedAndUnlocksLevels]' passed (0.030 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testProgressIsSavedAndUnlocksLevels]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testStars]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testStars]' started.
+Test Case '-[TesseractAxTests.PuzzleTests testTapSwitchesFiveCorners]' passed (0.001 seconds).
+Test Case '-[TesseractAxTests.PuzzleTests testTapSwitchesFiveCorners]' started.
+Test Case '-[TesseractAxTests.VisitorTests testFaceLimitsOfTheExplanations]' passed (9.072 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testFaceLimitsOfTheExplanations]' started.
+Test Case '-[TesseractAxTests.VisitorTests testFlatSliceAreaMatchesVolume]' passed (0.447 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testFlatSliceAreaMatchesVolume]' started.
+Test Case '-[TesseractAxTests.VisitorTests testGuessing]' passed (0.015 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testGuessing]' started.
+Test Case '-[TesseractAxTests.VisitorTests testLevelsAreFair]' passed (0.035 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testLevelsAreFair]' started.
+Test Case '-[TesseractAxTests.VisitorTests testPolytopeCounts]' passed (0.002 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testPolytopeCounts]' started.
+Test Case '-[TesseractAxTests.VisitorTests testSceneHidesTheVisitorUntilSolved]' passed (0.068 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testSceneHidesTheVisitorUntilSolved]' started.
+Test Case '-[TesseractAxTests.VisitorTests testVisitorAppearsAndVanishes]' passed (2.905 seconds).
+Test Case '-[TesseractAxTests.VisitorTests testVisitorAppearsAndVanishes]' started.
