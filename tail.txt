@@ -1,0 +1,588 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project TesseractAx.xcodeproj -scheme TesseractAx -destination id=3729DBB9-B545-4762-9F08-3E5046695B45 "-only-testing:TesseractAxUITests" -derivedDataPath /Users/runner/work/_temp/dd -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/_temp/ui-small.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/ui-small.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:3729DBB9-B545-4762-9F08-3E5046695B45, OS:26.5, name:ci-ui-small }
+{ platform:iOS Simulator, arch:x86_64, id:3729DBB9-B545-4762-9F08-3E5046695B45, OS:26.5, name:ci-ui-small }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'TesseractAxUITests' in project 'TesseractAx'
+        ➜ Explicit dependency on target 'TesseractAx' in project 'TesseractAx'
+    Target 'TesseractAxTests' in project 'TesseractAx'
+        ➜ Explicit dependency on target 'TesseractAx' in project 'TesseractAx'
+    Target 'TesseractAx' in project 'TesseractAx' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview Content/Preview Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 8dfa4602e073b44e37734fa332342e39
+Build description path: /Users/runner/work/_temp/dd/Build/Intermediates.noindex/XCBuildData/8dfa4602e073b44e37734fa332342e39.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/_temp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/TesseractAx/TesseractAx/TesseractAx.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/_temp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CompileAssetCatalogVariant thinned /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview\ Content/Preview\ Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview\ Content/Preview\ Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets --compile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone14,6 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --minimum-deployment-target 17.2 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Preview\ Content/Preview\ Assets.xcassets /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Assets.xcassets (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-linkAssetCatalog --thinned /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app --plist-output /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Assets.car (in target 'TesseractAx' from project 'TesseractAx')
+note: Emplaced /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/AppIcon76x76@2x~ipad.png (in target 'TesseractAx' from project 'TesseractAx')
+note: Emplaced /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/AppIcon60x60@2x.png (in target 'TesseractAx' from project 'TesseractAx')
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Info.plist /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Info.plist (in target 'TesseractAx' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-infoPlistUtility /Users/runner/work/TesseractAx/TesseractAx/TesseractAx/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAx.build/assetcatalog_generated_info.plist -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Info.plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxTests.build/empty-TesseractAxTests.plist (in target 'TesseractAxTests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-infoPlistUtility /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxTests.build/empty-TesseractAxTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest (in target 'TesseractAxTests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/TesseractAxTests --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Q8NJxV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAx.app/PlugIns/TesseractAxTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Info.plist /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/empty-TesseractAxUITests.plist (in target 'TesseractAxUITests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-infoPlistUtility /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/empty-TesseractAxUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest (in target 'TesseractAxUITests' from project 'TesseractAx')
+    cd /Users/runner/work/TesseractAx/TesseractAx
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/TesseractAxUITests --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Q8NJxV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/TesseractAxUITests-Runner.app/PlugIns/TesseractAxUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd/Build/Intermediates.noindex/TesseractAx.build/Debug-iphonesimulator/TesseractAxUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+2026-12-22 18:04:06.901368+0000 TesseractAxUITests-Runner[17239:62553] [Default] Running tests...
+objc[17239]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108170310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108218398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-22 18:04:16.962.
+Test Suite 'TesseractAxUITests.xctest' started at 2026-12-22 18:04:16.964.
+Test Suite 'LaunchTests' started at 2026-12-22 18:04:16.964.
+Test Case '-[TesseractAxUITests.LaunchTests testAllScreens]' started.
+    t =     0.00s Start Test at 2026-12-22 18:04:16.966
+    t =     1.30s Set Up
+    t =     1.31s Open net.schmidtlab.SofaRotator
+    t =     1.31s     Launch net.schmidtlab.SofaRotator
+2026-12-22 18:04:20.763 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 18:04:20.764 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.41s         Setting up automation session
+    t =    12.43s         Wait for net.schmidtlab.SofaRotator to idle
+    t =    15.84s Waiting 20.0s for "visitors-1" Button to exist
+    t =    16.93s     Checking `Expect predicate `existsNoRetry == 1` for object "visitors-1" Button`
+    t =    16.93s         Checking existence of `"visitors-1" Button`
+    t =    17.48s Tap "Explore" Button
+    t =    17.48s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    17.49s     Find the "Explore" Button
+    t =    17.59s     Check for interrupting elements affecting "Explore" Button
+    t =    17.73s     Synthesize event
+    t =    18.32s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    20.22s Waiting 5.0s for "Settings" Button to exist
+    t =    21.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    21.29s         Checking existence of `"Settings" Button`
+    t =    21.60s Added attachment named '6-Explore'
+    t =    21.60s Tap "Settings" Button
+    t =    21.60s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    21.61s     Find the "Settings" Button
+    t =    21.73s     Check for interrupting elements affecting "Settings" Button
+    t =    21.78s     Synthesize event
+    t =    22.12s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    23.04s Waiting 5.0s for "Done" Button to exist
+    t =    24.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    24.11s         Checking existence of `"Done" Button`
+    t =    25.06s Added attachment named '7-Settings'
+    t =    25.06s Tap "Done" Button
+    t =    25.06s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    25.07s     Find the "Done" Button
+    t =    25.53s     Check for interrupting elements affecting "Done" Button
+    t =    26.16s     Synthesize event
+    t =    26.63s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    27.29s Tap "Build" Button
+    t =    27.29s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    27.30s     Find the "Build" Button
+    t =    27.61s     Check for interrupting elements affecting "square.stack.3d.up" Button
+    t =    27.69s     Synthesize event
+    t =    28.10s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    29.68s Waiting 5.0s for "Add a dimension" Button to exist
+    t =    30.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Add a dimension" Button`
+    t =    30.74s         Checking existence of `"Add a dimension" Button`
+    t =    30.80s Tap "Add a dimension" Button
+    t =    30.80s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    30.80s     Find the "Add a dimension" Button
+    t =    30.85s     Check for interrupting elements affecting "Add a dimension" Button
+    t =    30.92s     Synthesize event
+    t =    31.28s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    31.46s Tap "Add a dimension" Button
+    t =    31.46s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    31.47s     Find the "Add a dimension" Button
+    t =    31.58s     Check for interrupting elements affecting "Add a dimension" Button
+    t =    31.63s     Synthesize event
+    t =    31.93s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    32.13s Tap "Add a dimension" Button
+    t =    32.13s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    32.14s     Find the "Add a dimension" Button
+    t =    32.23s     Check for interrupting elements affecting "Add a dimension" Button
+    t =    32.29s     Synthesize event
+    t =    32.61s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    32.82s Tap "Add a dimension" Button
+    t =    32.82s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    32.82s     Find the "Add a dimension" Button
+    t =    32.91s     Check for interrupting elements affecting "Add a dimension" Button
+    t =    32.98s     Synthesize event
+    t =    33.35s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    33.57s Waiting 5.0s for "Start again" Button to exist
+    t =    34.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Start again" Button`
+    t =    34.62s         Checking existence of `"Start again" Button`
+    t =    39.27s Added attachment named '8-Build'
+    t =    39.27s Tap "Slices" Button
+    t =    39.27s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    39.28s     Find the "Slices" Button
+    t =    39.34s     Check for interrupting elements affecting "scissors" Button
+    t =    39.38s     Synthesize event
+    t =    39.70s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    41.59s Waiting 5.0s for "Let it pass through" Button to exist
+    t =    42.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Let it pass through" Button`
+    t =    42.62s         Checking existence of `"Let it pass through" Button`
+    t =    42.84s Added attachment named '9-Slices'
+    t =    42.85s Tap "Learn" Button
+    t =    42.85s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    42.85s     Find the "Learn" Button
+    t =    42.92s     Check for interrupting elements affecting "book" Button
+    t =    43.00s     Synthesize event
+    t =    43.42s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    45.35s Tap "Quiz" StaticText
+    t =    45.35s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    45.35s     Find the "Quiz" StaticText
+    t =    45.57s     Check for interrupting elements affecting "Quiz" StaticText
+    t =    45.65s     Synthesize event
+    t =    45.96s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    46.88s Waiting 5.0s for "16" Button to exist
+    t =    47.92s     Checking `Expect predicate `existsNoRetry == 1` for object "16" Button`
+    t =    47.92s         Checking existence of `"16" Button`
+    t =    48.06s Tap "16" Button
+    t =    48.06s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    48.17s     Find the "16" Button
+    t =    48.23s     Check for interrupting elements affecting "16" Button
+    t =    48.30s     Synthesize event
+    t =    48.63s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    49.67s Waiting 5.0s for "Correct!" StaticText to exist
+    t =    50.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Correct!" StaticText`
+    t =    50.71s         Checking existence of `"Correct!" StaticText`
+    t =    50.84s Added attachment named 'a-Quiz'
+    t =    50.84s Tap Button (First Match)
+    t =    50.84s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    50.85s     Find the Button (First Match)
+    t =    50.95s     Check for interrupting elements affecting "BackButton" Button
+    t =    51.01s     Synthesize event
+    t =    51.31s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    51.90s Tap "What a tesseract is made of" StaticText
+    t =    51.90s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    51.91s     Find the "What a tesseract is made of" StaticText
+    t =    53.46s     Check for interrupting elements affecting "What a tesseract is made of" StaticText
+    t =    53.63s     Synthesize event
+    t =    54.01s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    55.13s Waiting 5.0s for "Inner and outer cube" StaticText to exist
+    t =    56.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Inner and outer cube" StaticText`
+    t =    56.16s         Checking existence of `"Inner and outer cube" StaticText`
+    t =    56.41s Added attachment named 'b-Learn'
+    t =    56.41s Tear Down
+Test Case '-[TesseractAxUITests.LaunchTests testAllScreens]' passed (64.201 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testPlayBoardGames]' started.
+    t =     0.00s Start Test at 2026-12-22 18:05:21.168
+    t =     0.05s Set Up
+    t =     0.05s Open net.schmidtlab.SofaRotator
+    t =     0.05s     Launch net.schmidtlab.SofaRotator
+    t =     0.05s         Terminate net.schmidtlab.SofaRotator:18559
+2026-12-22 18:05:22.262 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 18:05:22.263 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.74s         Setting up automation session
+    t =     3.62s         Wait for net.schmidtlab.SofaRotator to idle
+    t =     5.93s Waiting 20.0s for "visitors-1" Button to exist
+    t =     7.00s     Checking `Expect predicate `existsNoRetry == 1` for object "visitors-1" Button`
+    t =     7.01s         Checking existence of `"visitors-1" Button`
+    t =     7.27s Find the "lights-3" Button
+    t =     8.38s     Find the "lights-3" Button (retry 1)
+    t =     9.73s     Find the "lights-3" Button (retry 2)
+    t =     9.97s Swipe up Target Application 'net.schmidtlab.SofaRotator'
+    t =     9.97s     Wait for net.schmidtlab.SofaRotator to idle
+    t =     9.98s     Find the Target Application 'net.schmidtlab.SofaRotator'
+    t =    10.09s     Check for interrupting elements affecting "TesseractAx" Application
+    t =    10.33s     Synthesize event
+    t =    10.84s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    13.00s Find the "lights-3" Button
+    t =    13.95s Find the "lights-3" Button
+    t =    14.90s Find the "lights-3" Button
+    t =    15.41s Find the "lights-3" Button
+    t =    16.07s Find the "lights-3" Button
+    t =    16.52s Find the "lights-3" Button
+    t =    17.27s Find the "lights-3" Button
+    t =    18.06s Tap "lights-3" Button
+    t =    18.06s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    18.08s     Find the "lights-3" Button
+    t =    18.88s     Check for interrupting elements affecting "lights-3" Button
+    t =    19.29s     Synthesize event
+    t =    19.94s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    21.07s Waiting 5.0s for "Hint" Button to exist
+    t =    22.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Hint" Button`
+    t =    22.14s         Checking existence of `"Hint" Button`
+    t =    22.44s Tap "Hint" Button
+    t =    22.44s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    22.44s     Find the "Hint" Button
+    t =    22.58s     Check for interrupting elements affecting "Hint" Button
+    t =    22.71s     Synthesize event
+    t =    23.08s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    23.11s Tap "tesseract-canvas" Any[0.20, 0.20]
+    t =    23.12s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    23.13s     Find the "tesseract-canvas" Any
+    t =    23.31s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    23.42s     Synthesize event
+    t =    23.43s         Find the "tesseract-canvas" Image
+    t =    24.02s         Find the "tesseract-canvas" Image
+    t =    24.60s         Find the "tesseract-canvas" Image
+    t =    25.55s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    25.55s Checking existence of `StaticText (First Match)`
+    t =    25.79s Tap "tesseract-canvas" Image[0.32, 0.20]
+    t =    25.80s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    25.80s     Find the "tesseract-canvas" Image
+    t =    26.12s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    26.36s     Synthesize event
+    t =    26.39s         Find the "tesseract-canvas" Image
+    t =    26.74s         Find the "tesseract-canvas" Image
+    t =    27.27s         Find the "tesseract-canvas" Image
+    t =    27.95s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    27.95s Checking existence of `StaticText (First Match)`
+    t =    28.20s Tap "tesseract-canvas" Image[0.44, 0.20]
+    t =    28.20s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    28.20s     Find the "tesseract-canvas" Image
+    t =    28.38s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    28.61s     Synthesize event
+    t =    28.62s         Find the "tesseract-canvas" Image
+    t =    28.83s         Find the "tesseract-canvas" Image
+    t =    29.28s         Find the "tesseract-canvas" Image
+    t =    29.88s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    29.88s Checking existence of `StaticText (First Match)`
+    t =    29.97s Checking existence of `StaticText (First Match)`
+    t =    30.08s Tap "Undo" Button
+    t =    30.08s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    30.08s     Find the "Undo" Button
+    t =    30.19s     Check for interrupting elements affecting "Undo" Button
+    t =    30.28s     Synthesize event
+    t =    30.63s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    30.63s Tap "Hint" Button
+    t =    30.63s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    30.64s     Find the "Hint" Button
+    t =    30.74s     Check for interrupting elements affecting "Hint" Button
+    t =    30.83s     Synthesize event
+    t =    31.17s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    31.29s Added attachment named '4-Lights'
+    t =    31.29s Tap Button (First Match)
+    t =    31.29s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    31.30s     Find the Button (First Match)
+    t =    31.38s     Check for interrupting elements affecting "BackButton" Button
+    t =    31.45s     Synthesize event
+    t =    31.78s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    32.25s Waiting 5.0s for "Play" NavigationBar to exist
+    t =    33.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" NavigationBar`
+    t =    33.29s         Checking existence of `"Play" NavigationBar`
+    t =    33.54s Find the "path-3" Button
+    t =    34.92s     Find the "path-3" Button (retry 1)
+    t =    36.19s     Find the "path-3" Button (retry 2)
+    t =    36.44s Swipe up Target Application 'net.schmidtlab.SofaRotator'
+    t =    36.44s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    36.52s     Find the Target Application 'net.schmidtlab.SofaRotator'
+    t =    36.80s     Check for interrupting elements affecting "TesseractAx" Application
+    t =    36.99s     Synthesize event
+    t =    37.52s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    39.71s Find the "path-3" Button
+    t =    40.31s Find the "path-3" Button
+    t =    40.76s Find the "path-3" Button
+    t =    40.93s Find the "path-3" Button
+    t =    41.41s Find the "path-3" Button
+    t =    42.09s Find the "path-3" Button
+    t =    42.65s Find the "path-3" Button
+    t =    43.10s Tap "path-3" Button
+    t =    43.10s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    43.11s     Find the "path-3" Button
+    t =    43.52s     Check for interrupting elements affecting "path-3" Button
+    t =    43.77s     Synthesize event
+    t =    44.32s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    45.52s Waiting 5.0s for "Hint" Button to exist
+    t =    46.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Hint" Button`
+    t =    46.56s         Checking existence of `"Hint" Button`
+    t =    46.67s Tap "Hint" Button
+    t =    46.67s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    46.68s     Find the "Hint" Button
+    t =    46.78s     Check for interrupting elements affecting "Hint" Button
+    t =    46.86s     Synthesize event
+    t =    47.21s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    47.22s Tap "tesseract-canvas" Any[0.20, 0.20]
+    t =    47.22s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    47.22s     Find the "tesseract-canvas" Any
+    t =    47.41s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    47.59s     Synthesize event
+    t =    47.60s         Find the "tesseract-canvas" Image
+    t =    47.82s         Find the "tesseract-canvas" Image
+    t =    48.02s         Find the "tesseract-canvas" Image
+    t =    48.52s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    48.54s Checking existence of `StaticText (First Match)`
+    t =    48.75s Tap "tesseract-canvas" Image[0.32, 0.20]
+    t =    48.75s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    48.76s     Find the "tesseract-canvas" Image
+    t =    49.02s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    49.22s     Synthesize event
+    t =    49.23s         Find the "tesseract-canvas" Image
+    t =    49.45s         Find the "tesseract-canvas" Image
+    t =    49.67s         Find the "tesseract-canvas" Image
+    t =    50.17s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    50.18s Checking existence of `StaticText (First Match)`
+    t =    50.32s Tap "tesseract-canvas" Image[0.44, 0.20]
+    t =    50.32s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    50.33s     Find the "tesseract-canvas" Image
+    t =    50.56s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    50.75s     Synthesize event
+    t =    50.77s         Find the "tesseract-canvas" Image
+    t =    50.96s         Find the "tesseract-canvas" Image
+    t =    51.23s         Find the "tesseract-canvas" Image
+    t =    51.73s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    51.73s Checking existence of `StaticText (First Match)`
+    t =    53.09s Tap "tesseract-canvas" Image[0.56, 0.20]
+    t =    53.09s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    53.10s     Find the "tesseract-canvas" Image
+    t =    53.55s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    53.99s     Synthesize event
+    t =    54.00s         Find the "tesseract-canvas" Image
+    t =    54.26s         Find the "tesseract-canvas" Image
+    t =    54.54s         Find the "tesseract-canvas" Image
+    t =    55.07s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    55.08s Checking existence of `StaticText (First Match)`
+    t =    55.42s Tap "tesseract-canvas" Image[0.68, 0.20]
+    t =    55.42s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    55.43s     Find the "tesseract-canvas" Image
+    t =    55.66s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    55.88s     Synthesize event
+    t =    55.89s         Find the "tesseract-canvas" Image
+    t =    56.49s         Find the "tesseract-canvas" Image
+    t =    57.13s         Find the "tesseract-canvas" Image
+    t =    58.07s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    58.08s Checking existence of `StaticText (First Match)`
+    t =    58.25s Tap "tesseract-canvas" Image[0.80, 0.20]
+    t =    58.25s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    58.26s     Find the "tesseract-canvas" Image
+    t =    58.45s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    58.59s     Synthesize event
+    t =    58.60s         Find the "tesseract-canvas" Image
+    t =    58.81s         Find the "tesseract-canvas" Image
+    t =    59.07s         Find the "tesseract-canvas" Image
+    t =    59.61s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    59.62s Checking existence of `StaticText (First Match)`
+    t =    59.86s Checking existence of `StaticText (First Match)`
+    t =    60.02s Tap "Undo" Button
+    t =    60.02s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    60.03s     Find the "Undo" Button
+    t =    60.27s     Check for interrupting elements affecting "Undo" Button
+    t =    60.41s     Synthesize event
+    t =    60.74s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    60.75s Tap "Hint" Button
+    t =    60.75s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    60.77s     Find the "Hint" Button
+    t =    60.85s     Check for interrupting elements affecting "Hint" Button
+    t =    60.92s     Synthesize event
+    t =    61.26s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    61.41s Added attachment named '5-Path'
+    t =    61.41s Tap Button (First Match)
+    t =    61.41s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    61.42s     Find the Button (First Match)
+    t =    61.54s     Check for interrupting elements affecting "BackButton" Button
+    t =    61.63s     Synthesize event
+    t =    62.03s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    62.48s Waiting 5.0s for "Play" NavigationBar to exist
+    t =    63.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" NavigationBar`
+    t =    63.54s         Checking existence of `"Play" NavigationBar`
+    t =    63.80s Tear Down
+Test Case '-[TesseractAxUITests.LaunchTests testPlayBoardGames]' passed (64.137 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testPlayVisitors]' started.
+    t =     0.00s Start Test at 2026-12-22 18:06:25.307
+    t =     0.08s Set Up
+    t =     0.08s Open net.schmidtlab.SofaRotator
+    t =     0.08s     Launch net.schmidtlab.SofaRotator
+    t =     0.08s         Terminate net.schmidtlab.SofaRotator:19997
+2026-12-22 18:06:26.406 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 18:06:26.406 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.47s         Setting up automation session
+    t =    26.92s         Wait for net.schmidtlab.SofaRotator to idle
+    t =    29.92s Waiting 20.0s for "visitors-1" Button to exist
+    t =    30.99s     Checking `Expect predicate `existsNoRetry == 1` for object "visitors-1" Button`
+    t =    30.99s         Checking existence of `"visitors-1" Button`
+    t =    32.45s Added attachment named '1-Play'
+    t =    32.46s Tap "visitors-1" Button
+    t =    32.46s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    32.48s     Find the "visitors-1" Button
+    t =    32.78s     Check for interrupting elements affecting "visitors-1" Button
+    t =    33.79s     Synthesize event
+    t =    33.85s         Scroll element to visible
+    t =    33.87s         Find the "visitors-1" Button
+    t =    37.72s         Computed hit point {67.25, 438} after scrolling to visible
+    t =    38.13s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    39.49s Waiting 5.0s for "Let it pass through" Button to exist
+    t =    40.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Let it pass through" Button`
+    t =    40.55s         Checking existence of `"Let it pass through" Button`
+    t =    42.12s Tap "Let it pass through" Button
+    t =    42.12s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    42.13s     Find the "Let it pass through" Button
+    t =    43.53s     Check for interrupting elements affecting "play.fill" Button
+    t =    43.82s     Synthesize event
+    t =    44.26s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    47.76s Added attachment named '2-Visitors'
+    t =    47.76s Tap "choice-sphere" Button
+    t =    47.76s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    47.78s     Find the "choice-sphere" Button
+    t =    47.86s     Check for interrupting elements affecting "choice-sphere" Button
+    t =    47.94s     Synthesize event
+    t =    48.26s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    48.27s Waiting 5.0s for "Next level" Button to exist
+    t =    49.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Next level" Button`
+    t =    49.28s         Checking existence of `"Next level" Button`
+    t =    50.52s Added attachment named '3-Visitors-solved'
+    t =    50.52s Tap "Next level" Button
+    t =    50.52s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    50.53s     Find the "Next level" Button
+    t =    50.59s     Check for interrupting elements affecting "Next level" Button
+    t =    50.66s     Synthesize event
+    t =    50.98s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    50.99s Waiting 5.0s for "Visitors 2" NavigationBar to exist
+    t =    52.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Visitors 2" NavigationBar`
+    t =    52.02s         Checking existence of `"Visitors 2" NavigationBar`
+    t =    52.09s Tear Down
+Test Case '-[TesseractAxUITests.LaunchTests testPlayVisitors]' passed (52.704 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractKeepsRotatingAfterGestures]' started.
+    t =     0.00s Start Test at 2026-12-22 18:07:18.012
+    t =     0.05s Set Up
+    t =     0.05s Open net.schmidtlab.SofaRotator
+    t =     0.05s     Launch net.schmidtlab.SofaRotator
+    t =     0.05s         Terminate net.schmidtlab.SofaRotator:22362
+2026-12-22 18:07:19.163 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 18:07:19.163 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.33s         Setting up automation session
+    t =     3.48s         Wait for net.schmidtlab.SofaRotator to idle
+    t =     5.62s Waiting 20.0s for "visitors-1" Button to exist
+    t =     6.70s     Checking `Expect predicate `existsNoRetry == 1` for object "visitors-1" Button`
+    t =     6.70s         Checking existence of `"visitors-1" Button`
+    t =     6.94s Tap "Explore" Button
+    t =     6.94s     Wait for net.schmidtlab.SofaRotator to idle
+    t =     6.95s     Find the "Explore" Button
+    t =     7.01s     Check for interrupting elements affecting "Explore" Button
+    t =     7.07s     Synthesize event
+    t =     7.41s     Wait for net.schmidtlab.SofaRotator to idle
+    t =     9.26s Waiting 5.0s for "Pause" Button to exist
+    t =    10.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =    10.31s         Checking existence of `"Pause" Button`
+    t =    10.66s Checking existence of `"tesseract-canvas" Any`
+    t =    11.18s Find the "tesseract-canvas" Any
+    t =    12.93s Checking existence of `"tesseract-canvas" Image`
+    t =    13.92s Find the "tesseract-canvas" Image
+    t =    14.76s Swipe left "tesseract-canvas" Image
+    t =    14.76s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    14.76s     Find the "tesseract-canvas" Image
+    t =    15.38s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    15.83s     Synthesize event
+    t =    16.77s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    16.78s Checking existence of `"tesseract-canvas" Image`
+    t =    17.24s Find the "tesseract-canvas" Image
+    t =    18.43s Checking existence of `"tesseract-canvas" Image`
+    t =    18.91s Find the "tesseract-canvas" Image
+    t =    19.39s Pinch with scale 1.4, velocity 1 in "tesseract-canvas" Image
+    t =    19.39s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    19.39s     Find the "tesseract-canvas" Image
+    t =    20.12s     Check for interrupting elements affecting "tesseract-canvas" Image
+    t =    20.37s     Synthesize event
+    t =    20.75s         Pinching with rect {{50, 90}, {275, 345}}
+    t =    22.52s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    22.52s Checking existence of `"tesseract-canvas" Image`
+    t =    22.79s Find the "tesseract-canvas" Image
+    t =    23.81s Checking existence of `"tesseract-canvas" Image`
+    t =    24.01s Find the "tesseract-canvas" Image
+    t =    25.12s Tap "Pause" Button
+    t =    25.12s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    25.15s     Find the "Pause" Button
+    t =    25.29s     Check for interrupting elements affecting "Pause" Button
+    t =    25.35s     Synthesize event
+    t =    25.66s     Wait for net.schmidtlab.SofaRotator to idle
+    t =    25.67s Waiting 5.0s for "Rotate" Button to exist
+    t =    26.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Rotate" Button`
+    t =    26.67s         Checking existence of `"Rotate" Button`
+    t =    26.72s Checking existence of `"tesseract-canvas" Image`
+    t =    26.86s Find the "tesseract-canvas" Image
+    t =    27.75s Checking existence of `"tesseract-canvas" Image`
+    t =    27.94s Find the "tesseract-canvas" Image
+    t =    28.25s Tear Down
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractKeepsRotatingAfterGestures]' passed (28.583 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractRotatesOnLaunch]' started.
+    t =     0.00s Start Test at 2026-12-22 18:07:46.596
+    t =     0.07s Set Up
+    t =     0.07s Open net.schmidtlab.SofaRotator
+    t =     0.07s     Launch net.schmidtlab.SofaRotator
+    t =     0.07s         Terminate net.schmidtlab.SofaRotator:23517
+2026-12-22 18:07:47.712 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 18:07:47.712 xcodebuild[15216:54937] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.47s         Setting up automation session
+    t =     5.98s         Wait for net.schmidtlab.SofaRotator to idle
+    t =     8.11s Waiting 20.0s for "visitors-1" Button to exist
+    t =     9.15s     Checking `Expect predicate `existsNoRetry == 1` for object "visitors-1" Button`
+    t =     9.15s         Checking existence of `"visitors-1" Button`
+    t =    10.02s Checking existence of `"tesseract-canvas" Any`
+    t =    12.29s Find the "tesseract-canvas" Any
+    t =    15.48s Checking existence of `"tesseract-canvas" Image`
+    t =    19.39s Find the "tesseract-canvas" Image
+    t =    21.72s Tear Down
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractRotatesOnLaunch]' passed (22.782 seconds).
+Test Suite 'LaunchTests' passed at 2026-12-22 18:08:09.379.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 232.407 (232.415) seconds
+Test Suite 'TesseractAxUITests.xctest' passed at 2026-12-22 18:08:09.380.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 232.407 (232.416) seconds
+Test Suite 'All tests' passed at 2026-12-22 18:08:09.380.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 232.407 (232.418) seconds
+2026-12-22 18:08:11.864 xcodebuild[15216:54937] [MT] IDETestOperationsObserverDebug: 483.112 elapsed -- Testing started completed.
+2026-12-22 18:08:11.864 xcodebuild[15216:54937] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:08:11.864 xcodebuild[15216:54937] [MT] IDETestOperationsObserverDebug: 483.112 sec, +483.112 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/ui-small.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

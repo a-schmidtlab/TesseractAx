@@ -1,0 +1,14 @@
+	 Executed 5 tests, with 0 failures (0 unexpected) in 232.407 (232.415) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 232.407 (232.416) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 232.407 (232.418) seconds
+** TEST SUCCEEDED **
+Test Case '-[TesseractAxUITests.LaunchTests testAllScreens]' passed (64.201 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testAllScreens]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testPlayBoardGames]' passed (64.137 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testPlayBoardGames]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testPlayVisitors]' passed (52.704 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testPlayVisitors]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractKeepsRotatingAfterGestures]' passed (28.583 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractKeepsRotatingAfterGestures]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractRotatesOnLaunch]' passed (22.782 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractRotatesOnLaunch]' started.
