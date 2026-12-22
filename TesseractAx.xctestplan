@@ -1,0 +1,35 @@
+{
+  "configurations": [
+    {
+      "id": "6E0B3B0A-52A1-4B7C-9A57-3C1C9D0F4A10",
+      "name": "Test Scheme Action",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "targetForVariableExpansion": {
+      "containerPath": "container:TesseractAx.xcodeproj",
+      "identifier": "D763E0622D5A20BA001F0254",
+      "name": "TesseractAx"
+    }
+  },
+  "testTargets": [
+    {
+      "parallelizable": true,
+      "target": {
+        "containerPath": "container:TesseractAx.xcodeproj",
+        "identifier": "D763E0722D5A20BC001F0254",
+        "name": "TesseractAxTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:TesseractAx.xcodeproj",
+        "identifier": "D763E07C2D5A20BC001F0254",
+        "name": "TesseractAxUITests"
+      }
+    }
+  ],
+  "version": 1
+}
