@@ -49,6 +49,7 @@ struct TesseractView: View {
         }
         .accessibilityElement()
         .accessibilityLabel("Tesseract")
+        .accessibilityIdentifier("tesseract-canvas")
         .accessibilityValue(model.isPlaying ? "Rotating" : "Paused")
         .accessibilityHint("Drag with one finger to turn, pinch to zoom")
         .accessibilityAddTraits(.isImage)
