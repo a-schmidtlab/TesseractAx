@@ -1,0 +1,119 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "2258E9C6-FE71-4765-BFE4-67432555E44F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "b-Learn_0_7123434C-B746-4481-ABA7-6C600C844549.png",
+        "timestamp" : 1797961893.838
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "02800894-8319-43DF-B122-74FFD94BDFD3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "a-Quiz_0_57007420-494B-4348-AAB7-14D7383F06D7.png",
+        "timestamp" : 1797961889.41
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "B6ADD506-2D16-4316-8536-220F7B82F548.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "9-Slices_0_46446016-A799-413F-A9C8-444611AAC3CB.png",
+        "timestamp" : 1797961882.113
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "A795127A-4281-4460-AB2D-50B3AC2E3FF5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "8-Build_0_5A37D717-B199-477B-9650-33420621E773.png",
+        "timestamp" : 1797961878.136
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "735912FA-865E-482C-9D05-DBB6F9861889.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "7-Settings_0_6714C964-E750-4EAD-AD3E-8AC26F441BDB.png",
+        "timestamp" : 1797961859.115
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "E30B5EE0-C05B-49B1-B46C-E28AD2BFB38A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "6-Explore_0_2FC611B3-A1BB-4019-8227-683038435864.png",
+        "timestamp" : 1797961851.34
+      }
+    ],
+    "testIdentifier" : "LaunchTests/testAllScreens()",
+    "testIdentifierURL" : "test://com.apple.xcode/TesseractAx/TesseractAxUITests/LaunchTests/testAllScreens"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "F6902EFF-AE67-4C64-A649-C8D7CE5D02D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "5-Path_0_4698500F-3DAD-4018-9A0F-C3AD3D84CDCC.png",
+        "timestamp" : 1797962026.914
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "B5DDAD6D-C791-441B-91C4-4D3958C904AC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "4-Lights_0_13633EF0-C777-4BC4-9204-A6ABC08922E0.png",
+        "timestamp" : 1797961941.946
+      }
+    ],
+    "testIdentifier" : "LaunchTests/testPlayBoardGames()",
+    "testIdentifierURL" : "test://com.apple.xcode/TesseractAx/TesseractAxUITests/LaunchTests/testPlayBoardGames"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "5C1E0BDB-5B7C-4A64-BDF3-89FA00099820.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "3-Visitors-solved_0_57C19D1E-C4CF-4D09-AD89-312358BFF25E.png",
+        "timestamp" : 1797962053.051
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "9EF715F2-EFED-48F3-B637-07A66E2AD810.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "2-Visitors_0_A17C69F4-FD98-4CBB-94D3-22606440A0D0.png",
+        "timestamp" : 1797962048.879
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "B58287F5-5A69-456C-AAD3-EFFC58C46B3F",
+        "deviceName" : "ci-ui-large",
+        "exportedFileName" : "B37B0439-EE5D-43F8-B8E4-3BB900EBB31C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1-Play_0_AAF46589-3A71-4903-9951-52AC4645081B.png",
+        "timestamp" : 1797962042.017
+      }
+    ],
+    "testIdentifier" : "LaunchTests/testPlayVisitors()",
+    "testIdentifierURL" : "test://com.apple.xcode/TesseractAx/TesseractAxUITests/LaunchTests/testPlayVisitors"
+  }
+]

@@ -1,0 +1,17 @@
+	 Executed 5 tests, with 0 failures (0 unexpected) in 374.614 (374.621) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 374.614 (374.622) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 374.614 (374.623) seconds
+** TEST SUCCEEDED **
+2026-12-22 17:45:44.878 appintentsmetadataprocessor[1819:8970] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-22 17:45:45.384 appintentsmetadataprocessor[1870:9109] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-22 17:45:45.845 appintentsmetadataprocessor[1909:9200] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+Test Case '-[TesseractAxUITests.LaunchTests testAllScreens]' passed (181.094 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testAllScreens]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testPlayBoardGames]' passed (135.566 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testPlayBoardGames]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testPlayVisitors]' passed (25.018 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testPlayVisitors]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractKeepsRotatingAfterGestures]' passed (23.731 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractKeepsRotatingAfterGestures]' started.
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractRotatesOnLaunch]' passed (9.205 seconds).
+Test Case '-[TesseractAxUITests.LaunchTests testTesseractRotatesOnLaunch]' started.
