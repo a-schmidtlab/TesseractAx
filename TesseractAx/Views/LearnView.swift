@@ -309,6 +309,8 @@ private struct PrivacyArticle: View {
 
             If you have chosen to share diagnostics with app developers in the iOS settings, Apple may provide anonymous crash reports. Apple's privacy policy applies to these.
             """)
+            Link("Privacy policy on the web",
+                 destination: URL(string: "https://a-schmidtlab.github.io/TesseractAx/privacy-policy.html")!)
             Headline("Contact")
             Link("tesseractax@schmidtlab.net", destination: URL(string: "mailto:tesseractax@schmidtlab.net")!)
         }

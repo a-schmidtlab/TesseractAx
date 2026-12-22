@@ -5,6 +5,9 @@
 **Category:** Education
 **Keywords (max. 100):** hypercube,4d,geometry,math,dimension,tesseract,cube,rotation,science,learn,slice,projection
 
+**Privacy Policy URL:** https://a-schmidtlab.github.io/TesseractAx/privacy-policy.html
+**Support URL:** https://a-schmidtlab.github.io/TesseractAx/
+
 ## Description
 
 Turn a four-dimensional cube with your finger.
